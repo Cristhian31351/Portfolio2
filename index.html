@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background-color: #1f2937;
+            padding: 1rem 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #60a5fa;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+            <li><a href="#epreuve" class="nav-link">Épreuve</a></li>
+            <li><a href="#competence" class="nav-link">Compétence</a></li>
+            <li><a href="#information" class="nav-link">Information</a></li>
+            <li><a href="#projet" class="nav-link">Projet</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div id="accueil" class="page active">
+            <!-- Contenu page Accueil -->
+        </div>
+
+        <div id="epreuve" class="page">
+            <!-- Contenu page Épreuve -->
+        </div>
+
+        <div id="competence" class="page">
+            <!-- Contenu page Compétence -->
+        </div>
+
+        <div id="information" class="page">
+            <!-- Contenu page Information -->
+        </div>
+
+        <div id="projet" class="page">
+            <!-- Contenu page Projet -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portfolio</p>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Retirer la classe active de tous les liens et pages
+                navLinks.forEach(l => l.classList.remove('active'));
+                pages.forEach(p => p.classList.remove('active'));
+
+                // Ajouter la classe active au lien cliqué
+                link.classList.add('active');
+
+                // Afficher la page correspondante
+                const pageId = link.getAttribute('href').substring(1);
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
